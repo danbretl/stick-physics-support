@@ -4,76 +4,243 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#faf8ef">
+  <meta name="theme-color" content="#f0ece1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16191b" media="(prefers-color-scheme: dark)">
   <title>Scribble Around · Draw something. Play with it.</title>
-  <meta name="description" content="An open-ended drawing playground for iPhone, iPad, Mac and Android. Draw, cut, build and see what happens. Currently in beta.">
+  <meta name="description" content="A drawing playground with physics for iPhone, iPad, Mac, Apple Vision Pro and Android. Draw something, then drop it, cut it, swirl it or feed it to a black hole. Now in beta.">
   <link rel="canonical" href="https://scribblearound.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Scribble Around">
   <meta property="og:title" content="Scribble Around · Draw something. Play with it.">
-  <meta property="og:description" content="An open-ended drawing playground for iPhone, iPad, Mac and Android. Draw, cut, build and see what happens. Currently in beta.">
+  <meta property="og:description" content="A drawing playground with physics. Draw something, then drop it, cut it, swirl it or feed it to a black hole.">
   <meta property="og:url" content="https://scribblearound.com/">
-  <meta property="og:image" content="https://scribblearound.com/assets/icon-light.png">
-  <meta property="og:image:width" content="1024">
-  <meta property="og:image:height" content="1024">
-  <meta property="og:image:alt" content="A coral line balancing on a blue triangle on ruled paper, the Scribble Around icon.">
-  <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/png" href="./assets/icon-light.png">
-  <link rel="apple-touch-icon" href="./assets/icon-light.png">
+  <meta property="og:image" content="https://scribblearound.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Scribble Around icon, name and tagline, Draw something. Play with it., beside an iPad page with a drawn house, tree, cat, star and sun.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/Nunito-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/site.css">
+  <script>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('motion')</script>
+  <script src="./assets/site.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header wrap">
-  <a class="brand" href="./" aria-label="Scribble Around home">
-    <picture><source srcset="./assets/icon-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/icon-light.png" width="52" height="52" alt=""></picture>
-    <span>Scribble Around</span>
-  </a>
-  <nav aria-label="Main navigation"><a href="./support/">How to play</a><a href="./privacy/">Privacy</a></nav>
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="brand" href="./" aria-label="Scribble Around home"><img src="./assets/apple-touch-icon.png" width="42" height="42" alt=""><span>Scribble Around</span></a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="./support/">How to play</a><a href="./privacy/">Privacy</a><a class="nav-cta" href="#get-it">Get the beta</a></nav>
+  </div>
+  <div class="ramp" aria-hidden="true"><svg></svg></div>
 </header>
 <main id="main">
-  <section class="hero paper-rules">
+  <section class="hero" aria-labelledby="hero-heading">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1>Draw something.<br>Play with it.</h1>
-        <p class="lede">A little drawing can turn into a lot of play. Make a shape, give it a nudge, and see what happens next.</p>
-        <div class="hero-actions"><a class="button" href="https://testflight.apple.com/join/5W5fPtdy">Try the Apple beta</a><a class="preview-link" href="#in-action"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 4 13 8-13 8V4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>See it in action</a></div>
-        <p class="availability">A drawing playground for iPhone, iPad, Mac and Android.<br>Currently in beta. <a href="https://danbretl.com/try">Android beta details</a>.</p>
+        <p class="eyebrow">A drawing playground with physics</p>
+        <h1 id="hero-heading"><span class="line">Draw something.</span><br><span class="play">Play with it.<svg class="squiggle" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 14 C 40 4, 70 22, 104 12 S 168 4, 200 14 S 262 22, 296 8"/></svg></span></h1>
+        <p class="lede">Your drawings fall, roll, stack and tip. Knock them over, cut them in two, whip them into a tornado or feed them to a black hole.</p>
+        <div class="actions">
+          <a class="button" href="https://testflight.apple.com/join/5W5fPtdy">Try the Apple beta</a>
+          <a class="link-button" href="#film"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.8v12.4L14 8z" fill="currentColor"/></svg></span>Watch the film</a>
+        </div>
+        <p class="note">In beta on iPhone, iPad, Mac and Apple Vision Pro through TestFlight, and on Android. <a href="https://danbretl.com/try">Android beta details</a>.</p>
       </div>
       <figure class="hero-media">
-        <img src="./assets/shapes.jpg" width="1080" height="1440" fetchpriority="high" alt="An iPad canvas with a green leaf, coral butterfly, blue bird and other colorful shapes above the open Shapes bank.">
+        <div class="card">
+          <video data-loop muted loop playsinline preload="none" width="960" height="1250" poster="./assets/video/hero.jpg" aria-label="On iPad, a scene is drawn, cut and dropped, then an elephant, the word PLAY, a tornado, the blender and a black hole.">
+            <source src="./assets/video/hero.mp4#t=7.6" type="video/mp4">
+          </video>
+          <button class="video-toggle" type="button" aria-pressed="true" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6z" fill="currentColor"/></svg></button>
+        </div>
+        <figcaption class="caption">Real play on iPad</figcaption>
       </figure>
     </div>
   </section>
-  <section class="possibilities" aria-labelledby="play-heading">
-    <div class="wrap">
-      <h2 id="play-heading">No right way to play.</h2>
-      <div class="feature-columns">
-        <div><h3>Draw freely.</h3><p>Make a scribble, stamp a shape, or try a rainbow. Cut things apart and join them together.</p></div>
-        <div><h3>Set it in motion.</h3><p>Turn on gravity. Tip your phone or tablet. Push, swirl, scatter, and see where it all lands.</p></div>
-        <div><h3>Keep the good ones.</h3><p>Your pages save on your device. Come back to a favorite, or share a picture of what you made.</p></div>
+
+  <div class="sheet">
+    <section class="tour wrap" aria-labelledby="tour-heading">
+      <div class="tour-intro reveal">
+        <h2 id="tour-heading">A page that plays back.</h2>
+        <p>One page, a few lines, and whatever happens next. There’s no right way to play.</p>
       </div>
+
+      <article class="feature" aria-labelledby="f-draw">
+        <figure class="feature-media reveal">
+          <div class="card">
+            <video data-loop muted loop playsinline preload="none" width="600" height="1174" poster="./assets/video/draw.jpg" aria-label="On iPhone, a house, a tree, a cat, a star and the sun are drawn, then one stroke cuts the house and the tree in two.">
+              <source src="./assets/video/draw.mp4#t=2.5" type="video/mp4">
+            </video>
+            <button class="video-toggle" type="button" aria-pressed="true" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6z" fill="currentColor"/></svg></button>
+          </div>
+        </figure>
+        <div class="feature-copy reveal">
+          <p class="eyebrow" style="--dot:var(--ocean)">Draw</p>
+          <h3 id="f-draw">Every line becomes a thing.</h3>
+          <p>Each line stays exactly where you draw it until you let go. Then it becomes its own object that bumps into everything else.</p>
+          <p>Draw across a shape to slice it into pieces that fall apart. Or switch to Merge and join pieces into one.</p>
+        </div>
+      </article>
+
+      <article class="feature" aria-labelledby="f-gravity">
+        <figure class="feature-media reveal">
+          <div class="card">
+            <video data-loop muted loop playsinline preload="none" width="600" height="1174" poster="./assets/video/gravity.jpg" aria-label="On iPhone, gravity turns on and the drawings fall, tumble and pile up on a wavy line.">
+              <source src="./assets/video/gravity.mp4#t=2.6" type="video/mp4">
+            </video>
+            <button class="video-toggle" type="button" aria-pressed="true" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6z" fill="currentColor"/></svg></button>
+          </div>
+        </figure>
+        <div class="feature-copy reveal">
+          <p class="eyebrow" style="--dot:var(--leaf)">Drop</p>
+          <h3 id="f-gravity">Turn on gravity.</h3>
+          <p>Everything falls, rolls, stacks and tips. On a phone or tablet with a motion sensor, tilt it to choose which way is down.</p>
+          <p>On Mac and Apple Vision Pro, things fall toward the bottom of the page.</p>
+        </div>
+      </article>
+
+      <article class="feature" aria-labelledby="f-shapes">
+        <figure class="feature-media reveal">
+          <div class="card">
+            <video data-loop muted loop playsinline preload="none" width="600" height="1174" poster="./assets/video/shapes.jpg" aria-label="On iPhone, an elephant is stamped and held to grow, then P, L, A and Y are stamped one at a time.">
+              <source src="./assets/video/shapes.mp4#t=6.25" type="video/mp4">
+            </video>
+            <button class="video-toggle" type="button" aria-pressed="true" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6z" fill="currentColor"/></svg></button>
+          </div>
+        </figure>
+        <div class="feature-copy reveal">
+          <p class="eyebrow" style="--dot:var(--sunshine)">Stamp</p>
+          <h3 id="f-shapes">Stamp a shape. Spell a word.</h3>
+          <p>Stamp animals, plants, vehicles, everyday things, geometric shapes and letters. Tap to stamp, hold to grow, drag to place.</p>
+          <p>Spell a word that repeats as you stamp, or reuse a shape you drew yourself.</p>
+        </div>
+      </article>
+
+      <article class="feature" aria-labelledby="f-forces">
+        <figure class="feature-media reveal">
+          <div class="card">
+            <video data-loop muted loop playsinline preload="none" width="600" height="1174" poster="./assets/video/forces.jpg" aria-label="On iPhone, a tornado lifts and swirls the pile, then the blender slices it into pieces.">
+              <source src="./assets/video/forces.mp4#t=1.67" type="video/mp4">
+            </video>
+            <button class="video-toggle" type="button" aria-pressed="true" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6z" fill="currentColor"/></svg></button>
+          </div>
+        </figure>
+        <div class="feature-copy reveal">
+          <p class="eyebrow" style="--dot:var(--grape)">Stir</p>
+          <h3 id="f-forces">Whip up a tornado.</h3>
+          <p>Hold a force on the page. Tornado whips your drawings into a swirl and Blender slices them to bits. Explosion charges and blasts when you let go, Fireworks scatters little bursts, and Push shoves things around.</p>
+          <ul class="forces" aria-label="The six forces"><li>Push</li><li>Tornado</li><li>Blender</li><li>Explosion</li><li>Fireworks</li><li>Black Hole</li></ul>
+        </div>
+      </article>
+
+      <article class="feature" aria-labelledby="f-blackhole">
+        <figure class="feature-media reveal">
+          <div class="card">
+            <video data-loop muted loop playsinline preload="none" width="600" height="1174" poster="./assets/video/blackhole.jpg" aria-label="On iPhone, a black hole pulls the pieces into a spiral and swallows them.">
+              <source src="./assets/video/blackhole.mp4#t=2" type="video/mp4">
+            </video>
+            <button class="video-toggle" type="button" aria-pressed="true" aria-label="Pause video"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6z" fill="currentColor"/></svg></button>
+          </div>
+        </figure>
+        <div class="feature-copy reveal">
+          <p class="eyebrow" style="--dot:var(--ink)">Swallow</p>
+          <h3 id="f-blackhole">Feed it to a black hole.</h3>
+          <p>Black Hole pulls nearby pieces into a spiral and swallows the ones that reach its core.</p>
+          <p>Changed your mind? One Undo brings them all back.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="pair wrap" aria-label="Colors and the gallery">
+      <article class="panel reveal" aria-labelledby="p-colors">
+        <div class="card"><img src="./assets/img/colors.webp" width="640" height="1253" loading="lazy" alt="On iPhone, the color palette open below four wavy lines in different colors."></div>
+        <div>
+          <p class="eyebrow" style="--dot:var(--coral)">Color</p>
+          <h3 id="p-colors">Make it yours.</h3>
+          <p>Pick from 72 colors, mix your own, or let Rainbow pick a different color for every stroke. Three pen widths. Leave loops hollow or turn on Fill to make solid shapes.</p>
+        </div>
+      </article>
+      <article class="panel reveal" aria-labelledby="p-gallery">
+        <div class="card"><img src="./assets/img/gallery.webp" width="640" height="1253" loading="lazy" alt="On iPhone, the Canvases gallery with saved pages."></div>
+        <div>
+          <p class="eyebrow" style="--dot:var(--leaf)">Gallery</p>
+          <h3 id="p-gallery">Keep the good ones.</h3>
+          <p>Every page saves itself in your gallery. On Apple devices it syncs through your private iCloud to your other devices signed in to the same Apple Account. On Android, pages stay on your device and are included in its backup.</p>
+          <p>Save a picture of any page, or share it.</p>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <section class="anywhere" aria-labelledby="anywhere-heading">
+    <div class="wrap">
+      <h2 id="anywhere-heading" class="reveal">Draw anywhere.</h2>
+      <p class="lead reveal">On iPhone, iPad, Mac, Apple Vision Pro and Android, with whatever you draw with.</p>
+      <div class="devices">
+        <div class="device-row">
+          <figure class="device reveal" style="--ar:1.333"><div class="card"><img src="./assets/img/devices/mac.webp" width="1200" height="900" loading="lazy" alt="The fallen drawings on a Mac."></div><figcaption><strong>Mac</strong><span>Mouse or trackpad, in a window you can resize</span></figcaption></figure>
+          <figure class="device reveal" style="--ar:1.383"><div class="card"><img src="./assets/img/devices/vision.webp" width="1245" height="900" loading="lazy" alt="The fallen drawings in a window on Apple Vision Pro."></div><figcaption><strong>Apple Vision Pro</strong><span>Pinch and drag, or touch the page</span></figcaption></figure>
+        </div>
+        <div class="device-row">
+          <figure class="device reveal" style="--ar:0.511"><div class="card"><img src="./assets/img/devices/iphone.webp" width="460" height="900" loading="lazy" alt="The fallen drawings on iPhone."></div><figcaption><strong>iPhone</strong><span>Your finger</span></figcaption></figure>
+          <figure class="device reveal" style="--ar:0.768"><div class="card"><img src="./assets/img/devices/ipad.webp" width="691" height="900" loading="lazy" alt="The fallen drawings on iPad."></div><figcaption><strong>iPad</strong><span>Finger or Apple Pencil</span></figcaption></figure>
+          <figure class="device reveal" style="--ar:1.6"><div class="card"><img src="./assets/img/devices/android.webp" width="1440" height="900" loading="lazy" alt="The fallen drawings on an Android tablet."></div><figcaption><strong>Android</strong><span>Touch or a compatible stylus</span></figcaption></figure>
+        </div>
+      </div>
+      <p class="requirements reveal">iOS and iPadOS 18 or later · macOS 15 or later · Apple Vision Pro · 64-bit Android 10 or later</p>
     </div>
   </section>
-  <section class="watch wrap" id="in-action" aria-labelledby="watch-heading">
-    <figure class="video-frame">
-      <video controls playsinline preload="none" poster="./assets/play-poster.jpg" width="720" height="960" aria-label="Scribble Around gameplay on iPad" aria-describedby="video-description">
-        <source src="./assets/play.mp4" type="video/mp4">
-        <p>Your browser cannot play this video. <a href="./assets/play.mp4">Open the gameplay video</a> or read its description beside it.</p>
-      </video>
-      <figcaption>Actual iPad gameplay. No sound.</figcaption>
-    </figure>
-    <div class="watch-copy">
-      <h2 id="watch-heading">A page full of possibilities.</h2>
-      <p class="lede">A ramp for a rolling dot. A wobbly tower. A butterfly caught in a tornado. Sometimes the best part is finding out what happens next.</p>
-      <p>Watch 21 seconds of real iPad gameplay.</p>
-      <details id="video-description"><summary>Read the video description</summary><div><p><strong>0–7 seconds:</strong> Colorful curves and shapes fall, collide and settle when gravity turns on.</p><p><strong>7–14 seconds:</strong> A stroke cuts a blue ring in two. The Push tool moves the pieces apart.</p><p><strong>14–21 seconds:</strong> Shapes swirl around a held Tornado and keep moving after it is released.</p></div></details>
+
+  <section class="film" id="film" aria-labelledby="film-heading">
+    <div class="wrap film-grid">
+      <div class="film-copy reveal">
+        <p class="eyebrow" style="--dot:var(--coral)">The film</p>
+        <h2 id="film-heading">Thirty-four seconds of play.</h2>
+        <p>One page, drawn and played with on iPhone and iPad. Sound on.</p>
+        <details>
+          <summary>What happens in the film</summary>
+          <ol>
+            <li>A house, a tree, a cat, a star and the sun are drawn.</li>
+            <li>One stroke cuts the house and the tree in two.</li>
+            <li>Gravity turns on and everything falls and stacks.</li>
+            <li>An elephant is stamped and held to grow, then the letters P, L, A, Y.</li>
+            <li>A tornado lifts the pile, the blender slices it up, and a black hole swallows it.</li>
+            <li>The gallery keeps the page. Then a page on each device: iPhone, iPad, Mac, Apple Vision Pro and Android.</li>
+            <li>Scribble Around. Draw something. Play with it.</li>
+          </ol>
+        </details>
+      </div>
+      <figure class="reveal">
+        <div class="card">
+          <video controls playsinline preload="none" width="1920" height="1080" poster="./assets/video/film.jpg" aria-label="Scribble Around brand film, 34 seconds, with sound">
+            <source src="./assets/video/film.mp4" type="video/mp4">
+            <p>Your browser cannot play this video. <a href="./assets/video/film.mp4">Download the film</a>.</p>
+          </video>
+        </div>
+      </figure>
     </div>
   </section>
-  <section class="quiet wrap" aria-labelledby="quiet-heading">
-    <h2 id="quiet-heading">No scores. No levels.<br class="mobile-break"> Just room to play.</h2>
-    <p>Play offline, with optional sound and no accounts, ads, or subscriptions.</p>
-    <p class="availability">Currently in beta for iPhone, iPad, Mac and Android.</p>
+
+  <section class="quiet" aria-labelledby="quiet-heading">
+    <div class="wrap reveal">
+      <h2 id="quiet-heading">No scores. No levels.<br>Just room to play.</h2>
+      <p>Drawing, shapes, forces and your gallery work offline. Sound is optional and starts off. Light and dark follow your device. No sign-up, ads, in-app purchases or subscriptions.</p>
+    </div>
+  </section>
+
+  <section class="endcard" id="get-it" aria-labelledby="get-heading">
+    <div class="wrap reveal">
+      <img src="./assets/icon-256.png" width="132" height="132" alt="">
+      <h2 class="wordmark" id="get-heading">Scribble Around</h2>
+      <p class="tag">Draw something. Play with it.</p>
+      <div class="actions">
+        <a class="button" href="https://testflight.apple.com/join/5W5fPtdy">Try the Apple beta</a>
+        <a class="link-button" href="https://danbretl.com/try">Android beta details</a>
+      </div>
+      <p class="note">The Apple beta runs on iPhone, iPad, Mac and Apple Vision Pro through TestFlight.</p>
+    </div>
   </section>
 </main>
 
